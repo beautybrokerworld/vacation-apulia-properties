@@ -56,3 +56,4 @@ Prima della pubblicazione servono dominio definitivo, dati legali e informativa 
 
 Per configurare in seguito il dominio, impostare `SITE_URL`. Per consentire l’indicizzazione solo dopo le verifiche finali, impostare `PUBLIC_INDEXABLE=true`. I font e il kit visivo riutilizzati mantengono le rispettive licenze nella cartella `licenses`.
 # vacation-apulia-properties
+# vacation-apulia-properties
