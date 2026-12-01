@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {properties,propertyRoute,photo,type Lang} from '../data/properties';
+const {lang='it'}=Astro.props as {lang:Lang};const it=lang==='it';
+const coast=photo('2693d269f6b14ef1a22a803b77d09358');
+---
+<Layout lang={lang} page="properties" title={it?'Le nostre case nel Salento':'Our homes in Salento'} description={it?'Appartamenti e villa con terrazze a Otranto, Lecce e Gallipoli. Guarda le fotografie, scegli la località e richiedi disponibilità.':'Apartments and a villa with terraces in Otranto, Lecce and Gallipoli. View the photographs, choose a destination and enquire about availability.'}>
+ <section class="section property-section property-catalogue" id="selezione" aria-labelledby="catalogue-heading"><div class="wrap">
+ <header class="catalogue-intro" data-enter><h1 id="catalogue-heading">{it?'Le nostre case nel Salento.':'Our homes in Salento.'}</h1><p>{it?'Scegli la città, guarda le case e scrivici per le tue date.':'Choose a town, view the homes and ask us about your dates.'}</p></header>
+ <div class="catalogue-tools"><div class="field"><label for="destination">{it?'Dove vuoi soggiornare?':'Where would you like to stay?'}</label><select id="destination" data-destination><option value="">{it?'Tutte le località':'All destinations'}</option><option>Otranto</option><option>Lecce</option><option>Gallipoli</option></select></div><p class="catalogue-count" role="status" aria-live="polite" data-count data-lang={lang}>{properties.length} {it?'case':'homes'}</p></div>
+ <div class="grid property-grid">{properties.map((p,index)=><article class="card card--open property-card span-4" id={p.id} data-place={p.place}>
+  <a class="property-photo panel frame frame--photo m-zoom" href={propertyRoute(lang,p.id)} aria-label={p.title[lang]}><img class="frame__img" {...p.cover} sizes="(max-width:639px) calc(100vw - 48px),(max-width:1023px) 45vw,30vw" alt={p.cover.alt[lang]} loading={index<3?'eager':'lazy'} data-source="client" data-subject={p.title.en}/></a>
+  <div class="property-content"><div class="property-meta"><span>{p.place}</span></div><h2><a class="property-card-title" href={propertyRoute(lang,p.id)}>{p.title[lang]}</a></h2><p>{p.detail[lang]}</p><div class="property-bottom"><span>{p.feature[lang]}</span><a class="link" href={propertyRoute(lang,p.id)}>{it?'Guarda la casa':'View this home'}</a></div></div>
+ </article>)}</div>
+ </div></section>
+ <section class="section assistance-section" id="soggiorno" aria-labelledby="stay-h"><div class="wrap"><div class="assistance-grid"><div class="assistance-copy"><h2 id="stay-h">{it?'La casa giusta per il tuo viaggio.':'The right home for your trip.'}</h2><p class="t-lead">{it?'Una vacanza in coppia, in famiglia o con un gruppo di amici? Ti aiutiamo a scegliere.':'Travelling as a couple, with family or a group of friends? We’ll help you choose.'}</p><p>{it?'Indicaci le date e il numero di ospiti. Verifichiamo disponibilità, configurazione dei posti letto e preventivo per il tuo soggiorno.':'Tell us your dates and number of guests. We’ll confirm availability, sleeping arrangements and a quote for your stay.'}</p><a class="btn btn--primary" href="#contatti">{it?'Richiedi disponibilità':'Request availability'}</a></div><figure class="assistance-photo frame frame--photo" data-moment="picture-develops"><img {...coast} sizes="(max-width:639px) calc(100vw - 48px),50vw" alt={it?'Il mare di Otranto dal balcone di Tramontana':'The sea at Otranto from Tramontana’s balcony'} loading="lazy" data-source="client" data-subject="Otranto sea"/></figure></div></div></section>
+</Layout>
+<script>
+const select=document.querySelector<HTMLSelectElement>('[data-destination]');
+const cards=[...document.querySelectorAll<HTMLElement>('[data-place]')];
+const count=document.querySelector<HTMLElement>('[data-count]');
+function filter(place:string){let n=0;cards.forEach(card=>{card.hidden=Boolean(place)&&card.dataset.place!==place;if(!card.hidden)n++;});if(count)count.textContent=`${n} ${count.dataset.lang==='it'?(n===1?'casa':'case'):(n===1?'home':'homes')}`;}
+function restore(){const value=new URLSearchParams(location.search).get('luogo')||'';if(select){select.value=['Otranto','Lecce','Gallipoli'].includes(value)?value:'';filter(select.value);}}
+restore();select?.addEventListener('change',()=>{filter(select.value);const url=new URL(location.href);if(select.value)url.searchParams.set('luogo',select.value);else url.searchParams.delete('luogo');history.pushState(null,'',url);});window.addEventListener('popstate',restore);
+</script>
