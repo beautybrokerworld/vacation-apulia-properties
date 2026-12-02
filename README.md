@@ -28,8 +28,8 @@ npm run preview -- --port 4322
 - 24 pagine di dettaglio, gallerie ingrandibili da tastiera e selezione automatica della casa nel modulo.
 - 86 fotografie originali recuperate dal Wix, incluse quelle presenti nel sorgente ma caricate in ritardo dalla galleria. Immagini WebP responsive con descrizioni alternative italiane e inglesi; font locali.
 - PDF originale della cooking class salvato in `public/documents/cooking-class.pdf`.
-- Email, telefono, WhatsApp e collegamento alla sede su Google Maps, con i contatti del Wix.
-- Modulo locale con validazione: prepara una email completa nel programma di posta. Non invia dati a server o servizi aggiunti. Nessuna conferma di invio simulata.
+- Email di contatto e destinatario del modulo: `federicaarsieni645@gmail.com`. Telefono, WhatsApp e collegamento alla sede su Google Maps mantengono i contatti del Wix.
+- Modulo con validazione e invio diretto tramite FormSubmit a `federicaarsieni645@gmail.com`, con honeypot e controllo antispam del servizio. Non richiede un programma di posta.
 - Pagina che descrive il comportamento privacy dell’anteprima; indicizzazione disabilitata.
 
 ## Fonti e dati da confermare
@@ -40,7 +40,7 @@ Le descrizioni sono state riordinate in italiano e inglese. Dati mancanti non in
 
 Il Wix riutilizza alcune fotografie su schede diverse, anche fra località diverse. L’associazione alle schede è stata preservata: prima di pubblicare, il proprietario dovrà confermare l’abbinamento fra fotografie, strutture e località. I collegamenti social generici del template Wix sono stati esclusi, perché puntavano agli account Wix.
 
-Prima della pubblicazione servono dominio definitivo, dati legali e informativa dell’attività, conferma di tariffe, capienze, dotazioni e immagini. Un invio diretto dal sito potrà essere collegato al servizio scelto dall’attività; per ora il modulo apre il programma di posta. Non è stato aggiunto un fornitore esterno.
+Prima della pubblicazione servono dominio definitivo, dati legali e informativa dell’attività, conferma di tariffe, capienze, dotazioni e immagini. Il modulo invia direttamente tramite FormSubmit. Al primo invio FormSubmit richiede l’attivazione del destinatario: aprire il link ricevuto a `federicaarsieni645@gmail.com`, controllando anche lo spam. Non servono chiavi API. La conferma di invio e il controllo antispam sono gestiti dal servizio. La consegna reale va verificata dopo l’attivazione; i controlli locali non inviano email.
 
 ## Modifiche
 

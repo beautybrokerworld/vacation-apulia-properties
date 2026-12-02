@@ -56,3 +56,8 @@ Cinque eccezioni esplicite registrate nel gate:
 Kind `service`; stile esplicitamente richiesto: avorio/oliva, Instrument Serif/Sans, hero editoriale e immagini originali, fondi piatti. Entrata hero, hover e un momento `picture-develops` fotografico; nessuno shader, scena o oggetto 3D. Voce diretta e informativa di ospitalità, con località e dotazioni concrete. Nessun nome coniato, fotografia sostitutiva, recensione o cifra commerciale inventata.
 
 Prima della pubblicazione: conferma di prezzi, configurazioni e capienze discordanti, abbinamento delle foto riutilizzate dal Wix, dominio, informativa e dati legali dell’attività. Recapiti reali conservati; nessun indirizzo `.example` necessario. Il funzionamento locale della privacy e della bozza email è descritto nella pagina dedicata. Vedere README e `sources/CONTENT-AUDIT.md`.
+
+
+## Aggiornamento 2 dicembre 2026 — contatti
+
+Destinatario aggiornato a `federicaarsieni645@gmail.com` per contatti, servizi, privacy e modulo IT/EN. Il modulo ora esegue un POST nativo a FormSubmit, come nel progetto Puglia Real Estate 360, con validazione dei campi, honeypot e reCAPTCHA gestito dal fornitore. Sostituisce il precedente flusso mailto descritto nei controlli storici. Aggiornati i testi del modulo e della privacy. Conferma e antispam usano le pagine del servizio; nessuna conferma simulata. Nessuna email reale inviata durante le verifiche. Il destinatario deve confermare l’attivazione ricevuta da FormSubmit al primo invio; recapito reale da verificare dopo l’attivazione.

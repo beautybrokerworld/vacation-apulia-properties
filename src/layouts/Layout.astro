@@ -20,20 +20,20 @@ const englishHref=languagePaths?.en??routes.en[fallbackPage];
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <title>{title} | Vacation Apulia Properties</title><meta name="description" content={description}/>
   <meta name="page-type" content="service"/><meta name="site-kind" content="other"/>
-  <meta name="theme-color" content="#F5F1E8"/>
+  <meta name="theme-color" content="#FFFFFF"/>
   <meta name="robots" content={!noindex&&import.meta.env.PUBLIC_INDEXABLE==='true'?'index,follow':'noindex,follow'}/>
   {import.meta.env.SITE_URL && <link rel="canonical" href={url}/>}<link rel="alternate" hreflang="it" href={new URL(italianHref,Astro.site)}/><link rel="alternate" hreflang="en" href={new URL(englishHref,Astro.site)}/><link rel="alternate" hreflang="x-default" href={new URL(italianHref,Astro.site)}/>
   <meta property="og:type" content="website"/><meta property="og:title" content={`${title} | Vacation Apulia Properties`}/><meta property="og:description" content={description}/><meta property="og:image" content={new URL(shareImage??'/images/624face39718460eb0be2253eddf9f88-1280.webp',Astro.site)}/><meta property="og:url" content={url}/><meta name="twitter:card" content="summary_large_image"/>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
   <link rel="stylesheet" href="/assets/system.css"/><link rel="stylesheet" href="/assets/ui/cards.css"/><link rel="stylesheet" href="/assets/motion/motion.css"/><link rel="stylesheet" href="/assets/layout/layout.css"/>
   <style is:global>
-  :root {--p-bg:#f5f1e8;--p-surface:#e9e5db;--p-ink:#282923;--p-muted:#5c6055;--p-accent:#626b51;--p-accent-ink:#f5f1e8;--p-action:#626b51;--p-action-ink:#f5f1e8;--p-inv-bg:#282923;--p-inv-surface:#34352f;--p-inv-ink:#f5f1e8;--p-inv-muted:#a09e96;--p-inv-accent:#f5f1e8;--p-inv-accent-ink:#282923;--p-inv-action:#f5f1e8;--p-inv-action-ink:#282923;--font-display:"Instrument Serif",Georgia,serif;--font-text:"Instrument Sans",system-ui,sans-serif;--display-weight:400;--display-tracking:-.012em;--display-tracking-xl:-.016em;--ly-scale:1.12;}
+  :root {--p-bg:#ffffff;--p-surface:#f4f4f4;--p-ink:#282923;--p-muted:#5c6055;--p-accent:#626b51;--p-accent-ink:#f5f1e8;--p-action:#626b51;--p-action-ink:#f5f1e8;--p-inv-bg:#282923;--p-inv-surface:#34352f;--p-inv-ink:#f5f1e8;--p-inv-muted:#a09e96;--p-inv-accent:#f5f1e8;--p-inv-accent-ink:#282923;--p-inv-action:#f5f1e8;--p-inv-action-ink:#282923;--font-display:"Instrument Serif",Georgia,serif;--font-text:"Instrument Sans",system-ui,sans-serif;--display-weight:400;--display-tracking:-.012em;--display-tracking-xl:-.016em;--ly-scale:1.12;}
   </style>
   <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
   <link rel="modulepreload" href="/assets/moments/moments.js"/><link rel="modulepreload" href="/assets/moments/lib.js"/><link rel="modulepreload" href="/assets/moments/picture-develops/moment.js"/>
 </head>
 <body class:list={{'home-page':page==='home','confirmation-page':page==='confirmation'}}>
-<!-- service; approved design: Mediterranean editorial, ivory/olive, Instrument Serif/Sans, editorial hero, nav-split, footer-columns, close-type, block buttons, wordmark; picture-develops film; no WebGL. -->
+<!-- service; approved design: Mediterranean editorial, white/olive, Instrument Serif/Sans, editorial hero, nav-split, footer-columns, close-type, block buttons, wordmark; picture-develops film; no WebGL. -->
 <header class="nav"><div class="wrap nav__bar">
   <a class="skip-link" href="#top">{it?'Vai al contenuto':'Skip to content'}</a>
   <a class="nav__logo wordmark" href={routes[lang].home}><span>Vacation Apulia <span class="brand-number">Properties</span></span></a>
